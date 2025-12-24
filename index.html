@@ -1,0 +1,172 @@
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1b4f72, #061826);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 45px;
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.2);
+    animation: fadeIn 1.5s ease;
+    max-width: 380px;
+    width: 90%;
+    margin: 20px;
+}
+
+h1 {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+}
+
+.name {
+    color: #ffb3c6;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.tap {
+    margin-top: 25px;
+    padding: 15px 35px;
+    background: #e63946;
+    border-radius: 30px;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 1.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tap:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 18px #e63946;
+}
+
+.message, .secret {
+    display: none;
+    margin-top: 25px;
+    font-size: 1.2rem;
+    animation: fadeIn 1s ease;
+    color: #ffe5ec;
+    line-height: 1.6;
+}
+
+.secret {
+    color: #ffd6ff;
+    margin-top: 20px;
+    font-size: 1.3rem;
+}
+
+footer {
+    position: relative;
+    bottom: 0;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-bottom: 20px;
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Soft Christmas music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_3c3f7f4f6b.mp3?filename=romantic-piano-121847.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🎄 For Someone Special</h1>
+    <div class="name">Haripriya Chechi 💗</div>
+
+    <p>Tap the button below</p>
+
+    <div class="tap" onclick="handleTap()">Tap Me</div>
+
+    <!-- 💌 Long Holiday Message -->
+    <div class="message" id="msg">
+        🎅 Merry Christmas Haripriya Chechi ❄️✨<br><br>
+        Wishing you a season filled with love, joy, and all the happiness you deserve 💕<br><br>
+        Your care, wisdom, and kindness make everything brighter for all of us.<br>
+        Thank you for being such a wonderful elder sister 💗<br><br>
+        May this Christmas bring you warmth, laughter, and beautiful memories 🌸
+    </div>
+
+    <!-- 🔒 Secret Message -->
+    <div class="secret" id="secret">
+        🔒 Secret Message 💖<br><br>
+        Haripriya Chechi… you are deeply loved and appreciated 💗<br><br>
+        May your days always be filled with joy, laughter, and happiness ✨
+    </div>
+</div>
+
+<footer>Made with 💖 just for Haripriya Chechi</footer>
+
+<script>
+let tapCount = 0;
+
+function handleTap() {
+    tapCount++;
+
+    // Start music on first tap
+    document.getElementById("music").play();
+
+    if (tapCount === 1) {
+        document.getElementById("msg").style.display = "block";
+    }
+
+    if (tapCount === 2) {
+        document.getElementById("secret").style.display = "block";
+        document.getElementById("secret").scrollIntoView({behavior: "smooth"});
+    }
+}
+
+// Snow animation
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    snow.style.fontSize = (Math.random() * 10 + 12) + "px";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
